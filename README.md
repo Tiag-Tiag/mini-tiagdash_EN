@@ -1,52 +1,54 @@
 # Mini TiagDash
 
-Petit tableau de bord CAN pour **rusEFI (uaEFI)** et **MaxxECU**, construit autour d'une **ESP32-C3 SuperMini** : écran OLED 1,5", shift light à LED, launch control depuis le bouton, réglages par WiFi.
+A small CAN dashboard for **rusEFI (uaEFI)** and **MaxxECU**, built around an **ESP32-C3 SuperMini**: 1.5" OLED screen, LED shift light, launch control from the button, settings over WiFi.
 
-> **Statut : prototype fonctionnel.** Testé sur l'établi et en simulation, pas encore testé en voiture.
+> **Status: working prototype.** Tested on the bench and in simulation, not yet tested in a car.
 
-| Façade 1DIN (à la place du poste radio) | Boîtier écran couché | Boîtier écran debout |
+> 🇫🇷 **Version française :** [mini-tiagdash](https://github.com/Tiag-Tiag/mini-tiagdash)
+
+| 1DIN faceplate (in place of the radio) | Compact enclosure, flat screen | Upright enclosure, diffuser |
 |:---:|:---:|:---:|
-| ![Façade 1DIN](images/1din_rendu.png) | ![Écran couché](images/couche_rendu.png) | ![Écran debout](images/debout_rendu.png) |
-| 2 × 8 LED, bouton tactile caché, se clipse dans le trou 1DIN | Ultra compact, 8 LED au-dessus de l'écran | 8 LED derrière un diffuseur |
+| ![1DIN faceplate](images/1din_rendu.png) | ![Compact enclosure](images/couche_rendu.png) | ![Upright enclosure](images/debout_rendu.png) |
+| 2 × 8 LEDs, hidden touch button, clips into a 1DIN opening | Ultra-compact, 8 LEDs above the screen | 8 LEDs behind a diffuser |
 
 ---
 
-## Fonctionnalités
+## Features
 
-- 🖥️ **Écran OLED 1,5" 128 × 128** : plusieurs pages (régime, températures, AFR, pressions…), rotation de 90°.
-- 🚨 **Alarmes** par signal, avec seuil haut et bas : le bandeau clignote en bas de l'écran et les LED passent au rouge.
-- 💡 **Shift light** de 8 ou 16 LED. À 16 LED, par défaut : 3 vertes, 3 jaunes et 2 rouges par bandeau, avec un fondu sur la LED en cours.
-- 🏁 **Launch control « WATATA »** armé depuis le bouton du dash, par le CAN, sans fil supplémentaire.
-- 🌙 **Mode nuit** : écran et LED moins lumineux (appui long).
-- 📶 **Réglages par WiFi** depuis le téléphone : pages, signaux, alarmes, luminosité, bandeau LED et calculateur.
-- 🚌 **CAN 500 kbit/s** avec profils rusEFI et MaxxECU. Les signaux se définissent comme dans un DBC (bit de départ, longueur, Intel ou Motorola).
-- 🎮 **Jeu caché** « Tiag Shift », à l'arrêt seulement.
-- 🖨️ **Boîtiers imprimables** : façade 1DIN, boîtier compact et boîtier avec diffuseur.
+- 🖥️ **1.5" 128 × 128 OLED screen**: several pages (RPM, temperatures, AFR, pressures…), 90° rotation.
+- 🚨 **Per-signal alarms** with high and low thresholds: the bar blinks at the bottom of the screen and the LEDs turn red.
+- 💡 **Shift light** of 8 or 16 LEDs. At 16 LEDs, by default: 3 green, 3 yellow and 2 red per bar, with a fade on the current LED.
+- 🏁 **"WATATA" launch control**, armed from the dash button over CAN, no extra wire.
+- 🌙 **Night mode**: dimmer screen and LEDs (long press).
+- 📶 **Settings over WiFi** from your phone: pages, signals, alarms, brightness, LED bar and ECU.
+- 🚌 **CAN 500 kbit/s** with rusEFI and MaxxECU profiles. Signals are defined like in a DBC file (start bit, length, Intel or Motorola).
+- 🎮 **Hidden game "Tiag Shift"**, only while stopped.
+- 🖨️ **Printable enclosures**: 1DIN faceplate, compact enclosure and diffuser enclosure.
 
-## Aperçu
+## Preview
 
-![Simulateur du dash](images/dash_simulateur.png)
+![Dash simulator](images/dash_simulator.png)
 
-Le simulateur reprend le même code d'affichage que le firmware. Il se trouve dans `firmware/mini_tiagdash/simulateur.html`, à ouvrir dans un navigateur.
+The simulator uses the same display code as the firmware. It is `firmware/mini_tiagdash/simulator.html`, to open in a browser.
 
-## Matériel
+## Hardware
 
-| Pièce | Détail | Où acheter |
+| Part | Details | Where to buy |
 |---|---|---|
-| Microcontrôleur | ESP32-C3 SuperMini (USB-C, broches non soudées) | [Amazon, lot de 2](https://www.amazon.fr/dp/B0HP3QZZBG) |
-| Écran | OLED SH1107 1,5" 128 × 128, version **I²C 4 broches** (VCC, GND, SCL, SDA) | |
-| Transceiver CAN | SN65HVD230 / VP230 (3,3 V), petit module 16,1 × 14,5 mm | [Amazon, lot de 5](https://www.amazon.fr/dp/B0CPJ6HW9K) |
-| Bandeau LED | Barre de 8 LED WS2812B (1 barre, ou 2 chaînées pour la façade 1DIN) | [Amazon, lot de 6](https://www.amazon.fr/dp/B0GYV9BNZS) |
-| Bouton | Capteur tactile **TTP223** (façade 1DIN), **ou** bouton-poussoir 2 fils | [Amazon TTP223, lot de 5](https://www.amazon.fr/dp/B0HPGLF5WS) |
-| Alimentation | Convertisseur **Mini 560 version 5 V** (12 V → 5 V) | [Amazon, lot de 6](https://www.amazon.fr/dp/B0H982LHPP) |
-| Divers | Résistance 330 Ω sur la ligne de données des LED, fusible 1 A sur le +12 V | |
+| Microcontroller | ESP32-C3 SuperMini (USB-C, pins not soldered) | [Amazon, pack of 2](https://www.amazon.fr/dp/B0HP3QZZBG) |
+| Screen | OLED SH1107 1.5" 128 × 128, **I²C 4-pin** version (VCC, GND, SCL, SDA) | |
+| CAN transceiver | SN65HVD230 / VP230 (3.3 V), small module 16.1 × 14.5 mm | [Amazon, pack of 5](https://www.amazon.fr/dp/B0CPJ6HW9K) |
+| LED bar | Bar of 8 WS2812B LEDs (1 bar, or 2 chained for the 1DIN faceplate) | [Amazon, pack of 6](https://www.amazon.fr/dp/B0GYV9BNZS) |
+| Button | **TTP223** touch sensor (1DIN faceplate), **or** 2-wire push button | [Amazon TTP223, pack of 5](https://www.amazon.fr/dp/B0HPGLF5WS) |
+| Power | **Mini 560, 5 V version** converter (12 V → 5 V) | [Amazon, pack of 6](https://www.amazon.fr/dp/B0H982LHPP) |
+| Misc | 330 Ω resistor on the LED data line, 1 A fuse on +12 V | |
 
-## Branchements
+## Wiring
 
 ```
                     +--------------------------+
-   +12V APC --fus 1A--> buck 12V->5V --+5V-->| 5V                        |
-   GND voiture ------------------------GND-->| G                         |
+   +12V IGN --fuse 1A--> buck 12V->5V --+5V-->| 5V                        |
+   Car GND ------------------------GND-->| G                         |
                                              |     ESP32-C3 SuperMini    |
    OLED  VCC <------------------------------ | 3V3                       |
    OLED  GND <------------------------------ | G                         |
@@ -56,212 +58,213 @@ Le simulateur reprend le même code d'affichage que le firmware. Il se trouve da
    SN65HVD230  3V3/GND <-------------------- | 3V3 / G                   |
    SN65HVD230  CTX <------------------------ | GPIO 1                    |
    SN65HVD230  CRX ------------------------> | GPIO 0                    |
-   SN65HVD230  CANH/CANL <---> bus CAN du calculateur                    |
+   SN65HVD230  CANH/CANL <---> ECU CAN bus                               |
                                              |                           |
-   Bouton -------------------------- GPIO 3  et  G                       |
+   Button -------------------------- GPIO 3  and  G                       |
    LED WS2812  DIN <---- 330 ohms ---------- | GPIO 10                   |
-   LED WS2812  5V / GND <-- sortie du buck 5V / GND                      |
+   LED WS2812  5V / GND <-- buck 5V output / GND                         |
                     +--------------------------+
 ```
 
-| Élément | Broche de l'élément | Broche de la SuperMini |
+| Part | Part pin | SuperMini pin |
 |---|---|---|
-| Alimentation | sortie 5 V du buck / GND | **5V** / **G** |
-| Écran OLED | VCC / GND / SDA / SCL | **3V3** / **G** / **GPIO 4** / **GPIO 5** |
+| Power | buck 5 V output / GND | **5V** / **G** |
+| OLED screen | VCC / GND / SDA / SCL | **3V3** / **G** / **GPIO 4** / **GPIO 5** |
 | SN65HVD230 | 3V3 / GND | **3V3** / **G** |
 | SN65HVD230 | **CTX** / **CRX** | **GPIO 1** / **GPIO 0** |
-| SN65HVD230 | CANH / CANL | bus CAN du calculateur |
-| Bouton-poussoir | une patte / l'autre | **GPIO 3** / **G** (pull-up interne) |
-| Bouton tactile TTP223 | VCC / GND / I/O | **3V3** / **G** / **GPIO 3**, pont A soudé, pont B ouvert |
-| Bandeau LED | 5V / GND | sortie 5 V du buck / GND |
-| Bandeau LED | DIN | **GPIO 10**, à travers 330 Ω |
-| 2 bandeaux (façade 1DIN) | DOUT du gauche | DIN du droit |
+| SN65HVD230 | CANH / CANL | ECU CAN bus |
+| Push button | one leg / the other | **GPIO 3** / **G** (internal pull-up) |
+| TTP223 touch button | VCC / GND / I/O | **3V3** / **G** / **GPIO 3**, bridge A soldered, bridge B open |
+| LED bar | 5V / GND | buck 5 V output / GND |
+| LED bar | DIN | **GPIO 10**, through 330 Ω |
+| 2 bars (1DIN faceplate) | DOUT of the left one | DIN of the right one |
 
-**À savoir :**
-- Ne rien brancher sur **GPIO 2, 8 et 9** : ce sont des broches de démarrage de l'ESP32-C3.
-- Alimente les LED par le 5 V du buck, **pas** par la broche 3V3 de la SuperMini.
-- Ne pas inverser **CTX** et **CRX** : le bus passe alors en « BUS OFF ».
-- L'ordre des broches de l'écran change selon les modèles (« GND VCC SCL SDA » ou « VCC GND SCL SDA ») : suis la sérigraphie de ta carte.
+**Good to know:**
+- Don't connect anything to **GPIO 2, 8 and 9**: they are boot pins of the ESP32-C3.
+- Power the LEDs from the buck's 5 V, **not** from the SuperMini's 3V3 pin.
+- Don't swap **CTX** and **CRX**: the bus then goes into "BUS OFF".
+- The screen pin order differs between models ("GND VCC SCL SDA" or "VCC GND SCL SDA"): follow the silkscreen on your board.
 
-### Côté voiture
+### Car side
 
-| Fil du dash | Où le brancher |
+| Dash wire | Where to connect |
 |---|---|
-| +12 V | +12 V **après contact**, avec un **fusible de 1 A** |
-| GND | masse franche, idéalement celle du calculateur |
-| CAN H / CAN L | CAN H / CAN L du calculateur (MaxxECU : **gris** = CAN H, **rose** = CAN L) |
+| +12 V | +12 V **ignition-switched** (after the key), with a **1 A fuse** |
+| GND | solid ground, ideally the ECU's ground |
+| CAN H / CAN L | CAN H / CAN L of the ECU (MaxxECU: **grey** = CAN H, **pink** = CAN L) |
 
-- Torsade **CAN H et CAN L** entre eux.
-- **Terminaison** : 120 Ω à chaque bout du bus. Beaucoup de modules SN65HVD230 en ont une soudée : enlève-la si ton bus est déjà terminé aux deux bouts. À l'ohmmètre, moteur coupé, entre CAN H et CAN L, tu dois lire **≈ 60 Ω**.
+- Twist **CAN H** and **CAN L** together.
+- **Termination**: 120 Ω at each end of the bus. Many SN65HVD230 modules have one soldered on: remove it if your bus is already terminated at both ends. With an ohmmeter, engine off, between CAN H and CAN L you should read **≈ 60 Ω**.
 
-## Arborescence
+## Folder layout
 
 ```
-firmware/mini_tiagdash/      programme Arduino : ouvrir mini_tiagdash.ino
-  web/                       sources de la page web (build.ps1 génère config_page.h)
-  jeu.cpp / jeu.h            jeu « Tiag Shift »
-  simulateur.html            simulateur du dash dans le navigateur
+firmware/mini_tiagdash/      Arduino program: open mini_tiagdash.ino
+  web/                       web page sources (build.ps1 generates config_page.h)
+  game.cpp / game.h          "Tiag Shift" game
+  simulator.html             dash simulator, open in a browser
+  config_preview.html        preview of the configuration page
 rusefi/
-  launch_dash.lua            script Lua pour la uaEFI (launch control)
-boitiers/
-  1din/                      façade 1DIN à clipser à la place du poste radio
-  ecran_couche/              boîtier compact, écran couché
-  ecran_debout/              boîtier avec diffuseur, écran debout
+  launch_dash.lua            Lua script for the uaEFI (launch control)
+enclosures/
+  1din/                      1DIN faceplate, clips into the radio opening
+  compact/                   compact enclosure, flat screen
+  upright/                   enclosure with diffuser, upright screen
 docs/
-  Mini_TiagDash_Guide_utilisateur.pdf
-images/                      images de ce README
+  Mini_TiagDash_User_Guide.pdf
+images/                      images for this README
 ```
 
 ## Installation
 
-### Prérequis
-- **Arduino IDE** (1.8.x ou 2.x) et un câble USB-C.
-- Core **« esp32 » by Espressif**, version **3.x**.
-- Bibliothèques **U8g2** (olikraus), **ArduinoJson** (Benoit Blanchon, v7) et **Adafruit NeoPixel** (Adafruit).
+### Requirements
+- **Arduino IDE** (1.8.x or 2.x) and a USB-C cable.
+- **"esp32" core by Espressif**, version 3.x.
+- Libraries **U8g2** (olikraus), **ArduinoJson** (Benoit Blanchon, v7) and **Adafruit NeoPixel** (Adafruit).
 
-### Téléverser le programme
-1. Ouvrir `firmware/mini_tiagdash/mini_tiagdash.ino`. Le dossier doit garder le nom `mini_tiagdash`.
-2. Menu **Outils** :
+### Uploading the program
+1. Open `firmware/mini_tiagdash/mini_tiagdash.ino`. The folder must keep the name `mini_tiagdash`.
+2. **Tools** menu:
 
-   | Réglage | Valeur |
+   | Setting | Value |
    |---|---|
-   | Carte | **ESP32C3 Dev Module** |
+   | Board | **ESP32C3 Dev Module** |
    | USB CDC On Boot | **Enabled** |
    | Partition Scheme | **Huge APP (3MB No OTA/1MB SPIFFS)** |
 
-3. Brancher la SuperMini en USB-C et téléverser. La toute première compilation prend plusieurs minutes, c'est normal.
+3. Plug the SuperMini in via USB-C and upload. The very first compile takes several minutes, that's normal.
 
-## Première utilisation
+## First use
 
-1. Fais **5 clics rapides** sur le bouton : l'écran affiche le réseau **`Mini-TiagDash`** et son mot de passe.
-2. Connecte ton téléphone à ce réseau, puis ouvre **http://192.168.4.1**.
-3. Règle les pages, les signaux CAN, les alarmes, la luminosité, le bandeau LED et le calculateur.
-4. Clique sur **Enregistrer et couper le WiFi**.
+1. Press the button **5 times quickly**: the screen shows the **`Mini-TiagDash`** network and its password.
+2. Connect your phone to this network, then open **http://192.168.4.1**.
+3. Set up the pages, CAN signals, alarms, brightness, LED bar and ECU.
+4. Click **Save and turn WiFi off**.
 
-> **Change le mot de passe WiFi** (`tiagdash` par défaut) dès la première utilisation : ce dépôt est public.
+> **Change the WiFi password** (`tiagdash` by default) as soon as you first use it: this repository is public.
 
-## Contrôles du bouton
+## Button controls
 
-| Action | Effet |
+| Action | Effect |
 |---|---|
-| 1 clic | Page suivante |
-| Appui long | Mode nuit |
-| 3 clics rapides | Écran tourné de 90° (mémorisé) |
-| 5 clics rapides | WiFi de réglage ON / OFF |
-| 7 clics rapides (à l'arrêt) | Jeu « Tiag Shift ». Appui long pour revenir au dash. |
-| **1 clic puis appui maintenu** | **Launch control actif tant que tu tiens le bouton** |
+| 1 click | Next page |
+| Long press | Night mode |
+| 3 quick clicks | Screen rotated 90° (remembered) |
+| 5 quick clicks | Setup WiFi ON / OFF |
+| 7 quick clicks (while stopped) | "Tiag Shift" game. Long press to return to the dash. |
+| **1 click, then press and hold** | **Launch control active as long as you hold the button** |
 
-## Launch control « WATATA »
+## Launch control "WATATA"
 
-Tu fais **1 clic, puis tu rappuies et tu maintiens**. Au bout de 0,25 s :
-- « **WATATA ACTIVE** » s'affiche en gros ;
-- les **3 LED de chaque côté de l'écran clignotent en rouge**.
+You click once, then press again and hold. After 0.25 s:
+- "**WATATA ACTIVE**" shows in large letters;
+- the **3 LEDs on each side of the screen blink red**.
 
-**Tu lâches le bouton : le launch est coupé.**
+**Release the button: the launch is cut.**
 
-Le dash envoie la trame CAN **`0x6A0`** toutes les 100 ms (octet 0 = 1 actif / 0). Il ne fait qu'**armer** le launch : régime, vitesse et papillon restent gérés par la uaEFI, le dash ne coupe jamais l'allumage.
+The dash sends CAN frame **`0x6A0`** every 100 ms (byte 0 = 1 armed / 0 disarmed). It only **arms** the launch: RPM, speed and throttle are still managed by the uaEFI, the dash never cuts the ignition.
 
-**Côté uaEFI (TunerStudio) :**
-1. Launch Control : **Enabled**, **Activation Mode : `Lua`**.
-2. Advanced → Lua Script : coller [`rusefi/launch_dash.lua`](rusefi/launch_dash.lua), puis **Burn**.
-3. Vérification : la jauge **`luaLaunchState`** passe à 1 quand tu tiens le bouton, et à 0 quand tu le lâches.
+**On the uaEFI (TunerStudio):**
+1. Launch Control: **Enabled**, **Activation Mode: `Lua`**.
+2. Advanced → Lua Script: paste [`rusefi/launch_dash.lua`](rusefi/launch_dash.lua), then **Burn**.
+3. Check: the **`luaLaunchState`** gauge goes to 1 while you hold the button, and back to 0 when you release it.
 
-Si la uaEFI ne reçoit plus la trame pendant 0,5 s (dash débranché), le script coupe le launch. Testé avec le firmware uaEFI du 12/08/2026.
+If the uaEFI stops receiving the frame for 0.5 s (dash unplugged), the script cuts the launch. Tested with the uaEFI firmware of 12 August 2026.
 
-## Configurer le calculateur
+## Configuring the ECU
 
 ### rusEFI / uaEFI (TunerStudio)
-- Activer la diffusion CAN (**CAN broadcast**), **ID de base 512 (0x200)**, **500 kbit/s**.
+- Enable CAN broadcast, **base ID 512 (0x200)**, **500 kbit/s**.
 
 ### MaxxECU (MTune)
-- CAN outputs : protocole **« MaxxECU default » V1.3** (IDs 0x520 à 0x542), **500 kbit/s**.
-- Firmware **1.135 ou plus** pour la pression et la température d'huile, la pression d'essence et le rapport engagé.
-- Boîte DSG (VAG) : MaxxECU conseille la V1.2 à cause d'un conflit d'ID.
+- CAN outputs: **"MaxxECU default"** protocol V1.3 (IDs 0x520 to 0x542), **500 kbit/s**.
+- Firmware **1.135 or newer** for oil pressure and temperature, fuel pressure and engaged gear.
+- DSG gearbox (VAG): MaxxECU recommends V1.2 because of an ID conflict.
 
-Le dash se règle pour l'un ou l'autre : `ECU_PRESET` dans le `.ino`, ou la section « Calculateur » de la page web. Le launch WATATA est prévu pour rusEFI / uaEFI ; il n'est pas testé sur MaxxECU.
+The dash can be set up for either one: `ECU_PRESET` in the `.ino`, or the **ECU** section of the web page. The WATATA launch is designed for rusEFI / uaEFI; it is not tested on MaxxECU.
 
-## Réglages du programme
+## Program settings
 
-En haut de `mini_tiagdash.ino` :
+At the top of `mini_tiagdash.ino`:
 
-| Réglage | Valeurs | Rôle |
+| Setting | Values | Role |
 |---|---|---|
 | `ECU_PRESET` | 0 / 1 | 0 = rusEFI (uaEFI), 1 = MaxxECU |
-| `DISPLAY_VARIANT` | 0 / 1 / 2 | Variante de l'écran SH1107, à changer si l'image est décalée |
-| `LAUNCH_CAN` | 1 / 0 | 1 = launch par le dash, 0 = le dash n'émet jamais rien sur le bus |
-| `LAUNCH_CAN_ID` | `0x6A0` | ID de la trame launch, identique dans le script Lua |
-| `LAUNCH_HOLD_MS` | 250 | Durée d'appui avant l'armement du launch |
-| `LED_BAR_REVERSE` | 1 / 0 | 1 = bandeaux câblés avec la 1re LED côté écran (façade 1DIN), 0 = câblés bord → écran → bord |
-| `I2C_CLOCK` | 800000 | 400000 si l'écran fait des artefacts |
+| `DISPLAY_VARIANT` | 0 / 1 / 2 | SH1107 screen variant, change it if the image is shifted |
+| `LAUNCH_CAN` | 1 / 0 | 1 = launch from the dash, 0 = the dash never transmits anything on the bus |
+| `LAUNCH_CAN_ID` | `0x6A0` | ID of the launch frame, same in the Lua script |
+| `LAUNCH_HOLD_MS` | 250 | Press duration before the launch is armed |
+| `LED_BAR_REVERSE` | 1 / 0 | 1 = bars wired with the 1st LED on the screen side (1DIN faceplate), 0 = wired edge → screen → edge |
+| `I2C_CLOCK` | 800000 | 400000 if the screen shows artifacts |
 
-Les pages, le bandeau LED et le calculateur se règlent aussi sur la page web, qui enregistre dans le dash. Une config déjà enregistrée garde ses anciennes valeurs : refais le réglage une fois sur la page.
+The pages, the LED bar and the ECU can also be set on the web page, which saves to the dash. A configuration already saved keeps its old values: redo the setting once on the page.
 
-## Boîtiers imprimés en 3D
+## 3D-printed enclosures
 
-Sources en OpenSCAD (`.scad`), STL prêts à imprimer. **Imprime toujours les pièces `test_*.stl` d'abord** : quelques minutes chacune, pour vérifier les cotes avant la pièce complète.
+OpenSCAD sources (`.scad`), ready-to-print STLs. **Always print the `test_*.stl` pieces first**: a few minutes each, to check the dimensions before printing the full part.
 
-### Façade 1DIN — `boitiers/1din/`
+### 1DIN faceplate: `enclosures/1din/`
 
-![Façade 1DIN](images/1din_facade.png)
+![1DIN faceplate](images/1din_facade.png)
 
-- Rentre dans un trou ISO de **182 × 53 mm**. Le cadre déborde de 3 mm tout autour. **4 clips** passent derrière le plastique de la planche (2 mm par défaut, réglable avec `panel_t`).
-- Pièces de test : `test_clip.stl` (3 clips pour 1,6 / 2,0 / 2,5 mm), `test_cadre.stl` (la façade dans le trou), `test_touch.stl` (le bouton tactile).
-- `facade.stl` : face avant, à imprimer sur le plateau. Le **PETG** est conseillé pour les clips.
-- `dos.stl` : se visse avec **6 vis M2 × 6**. Il porte la C3, le convertisseur Mini 560 et le module CAN.
-- Bouton tactile TTP223 caché en bas à gauche, sous 1,2 mm de plastique : on touche le cercle gravé.
-- Sortie des fils de 11 × 6 mm. L'USB-C de la C3 se branche par une fente en bas, façade sortie.
+- Fits an ISO opening of **182 × 53 mm**. The frame overlaps by 3 mm all around. **4 clips** go behind the dashboard plastic (2 mm by default, adjustable with `panel_t`).
+- Test pieces: `test_clip.stl` (3 clips for 1.6 / 2.0 / 2.5 mm), `test_frame.stl` (the faceplate in the opening), `test_touch.stl` (the touch button).
+- `faceplate.stl`: front face, print flat on the bed. **PETG** recommended for the clips.
+- `back.stl`: screwed on with **6 M2 × 6 screws**. It holds the C3, the Mini 560 converter and the CAN module.
+- TTP223 touch button hidden at the bottom left, under 1.2 mm of plastic: touch the engraved circle.
+- Wire exit of 11 × 6 mm. The C3's USB-C plugs in through a slot at the bottom, with the faceplate pulled out of the dashboard.
 
-| Vue éclatée | Intérieur du dos |
+| Exploded view | Back, inside |
 |:---:|:---:|
-| ![Vue éclatée](images/1din_eclatee.png) | ![Dos](images/1din_dos.png) |
+| ![Exploded view](images/1din_eclatee.png) | ![Back](images/1din_dos.png) |
 
-### Boîtier écran couché — `boitiers/ecran_couche/`
+### Compact enclosure, flat screen: `enclosures/compact/`
 
-Ultra compact, environ 60 × 51 × 16 mm. L'écran est tourné de 90° (3 clics) et les LED n'ont pas de diffuseur. Pièces de test : `test_led.stl` et `test_ecran.stl`.
+Ultra-compact, about 60 × 51 × 16 mm. The screen is rotated 90° (3 clicks) and the LEDs have no diffuser. Test pieces: `test_led.stl` and `test_screen.stl`.
 
-| Intérieur | Composants |
+| Inside | Components |
 |:---:|:---:|
-| ![Intérieur](images/couche_interieur.png) | ![Composants](images/couche_composants.png) |
+| ![Inside](images/couche_interieur.png) | ![Components](images/couche_composants.png) |
 
-### Boîtier écran debout — `boitiers/ecran_debout/`
+### Upright enclosure, diffuser: `enclosures/upright/`
 
-Environ 64 × 66 × 16 mm. Bandeau LED au-dessus, derrière un diffuseur (`diffuseur.stl`, à imprimer en blanc ou translucide). Pièces de test : `test_led.stl` et `test_ecran.stl`.
+About 64 × 66 × 16 mm. LED bar on top, behind a diffuser (`diffuser.stl`, print in white or translucent). Test pieces: `test_led.stl` and `test_screen.stl`.
 
-![Intérieur](images/debout_interieur.png)
+![Inside](images/debout_interieur.png)
 
-## Dépannage
+## Troubleshooting
 
-| Symptôme | Cause probable |
+| Symptom | Likely cause |
 |---|---|
-| « BUS OFF » puis « ARRÊTÉ » en boucle | Pas de calculateur allumé sur le bus (normal sur l'établi), **CTX et CRX inversés** (CTX → GPIO 1, CRX → GPIO 0), ou CAN H / CAN L inversés |
-| Image décalée sur l'écran | Changer `DISPLAY_VARIANT` (0, 1 ou 2) |
-| Bandeaux qui se remplissent à l'envers | Régler `LED_BAR_REVERSE` selon ton câblage |
-| Bouton tactile qui marche à l'envers | Pont A soudé, pont B ouvert |
-| Un réglage ne change pas | La config enregistrée garde les anciennes valeurs : refais le réglage sur la page web |
-| Compilation très longue | Normal la première fois, les suivantes sont plus rapides |
-| Bouton tactile un peu lent | Le capteur met environ 60 ms, jusqu'à 220 ms après une période sans toucher |
+| "BUS OFF", then "STOPPED" in a loop | No ECU powered on the bus (normal on the bench), **CTX and CRX swapped** (CTX → GPIO 1, CRX → GPIO 0), or CAN H / CAN L swapped |
+| Image shifted on the screen | Change `DISPLAY_VARIANT` (0, 1 or 2) |
+| Bars fill up backwards | Set `LED_BAR_REVERSE` to match your wiring |
+| Touch button works backwards | Bridge A soldered, bridge B open |
+| A setting doesn't change | The saved configuration keeps the old values: redo the setting on the web page |
+| Very long compile | Normal the first time, the next ones are faster |
+| Touch button a bit slow | The sensor takes about 60 ms, up to 220 ms after a period without touch |
 
-## Limites connues
+## Known limits
 
-- **Pas encore testé en voiture.**
-- Le bouton tactile a un délai de réponse variable (60 à 220 ms).
-- Le WiFi de réglage s'éteint après 10 minutes sans appareil connecté.
-- Le launch ne coupe jamais l'allumage : la uaEFI décide des conditions.
-- Le mot de passe WiFi par défaut est public, change-le.
-- L'écran 2,42" 128 × 64 n'est pas encore pris en charge.
+- **Not yet tested in a car.**
+- The touch button has a variable response delay (60 to 220 ms).
+- The setup WiFi turns off after 10 minutes without a connected device.
+- The launch never cuts the ignition: the uaEFI decides the conditions.
+- The default WiFi password is public, change it.
+- The 2.42" 128 × 64 screen is not supported yet.
 
-## Bibliothèques utilisées
+## Libraries used
 
-| Bibliothèque | Auteur | Rôle |
+| Library | Author | Role |
 |---|---|---|
-| U8g2 | olikraus | Affichage sur l'OLED SH1107 |
-| Adafruit NeoPixel | Adafruit | Pilote des LED WS2812B |
-| ArduinoJson | Benoit Blanchon | Configuration au format JSON |
-| core Arduino ESP32 | Espressif | Support de l'ESP32-C3 |
-| Protocoles CAN | rusEFI, MaxxECU | Identifiants et format des trames |
+| U8g2 | olikraus | Drawing on the SH1107 OLED |
+| Adafruit NeoPixel | Adafruit | Driver for the WS2812B LEDs |
+| ArduinoJson | Benoit Blanchon | Configuration in JSON format |
+| Arduino ESP32 core | Espressif | ESP32-C3 support |
+| CAN protocols | rusEFI, MaxxECU | Frame IDs and format |
 
-Les licences de chaque bibliothèque restent celles de leurs auteurs.
+Each library keeps its author's license.
 
-## Licence
+## License
 
-Projet personnel, **licence à définir**. Tant qu'il n'y a pas de fichier `LICENSE`, le code est visible mais n'est pas réutilisable librement.
+Personal project, **license to be decided**. Until there is a `LICENSE` file, the code is visible but may not be reused freely.
