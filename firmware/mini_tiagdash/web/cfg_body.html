@@ -1,0 +1,61 @@
+<div class="td" id="td-root">
+  <header class="td-head">
+    <h1>Mini TiagDash</h1>
+    <p class="td-sub">Configuration · <span id="td-live">connecting…</span></p>
+  </header>
+  <p id="td-msg" class="td-msg" hidden></p>
+
+  <section class="td-sec">
+    <h2>ECU</h2>
+    <p class="td-hint">Loads the CAN signals and pages prepared for your ECU, then save. The WiFi password and the brightness do not change.</p>
+    <div class="td-presets">
+      <button type="button" class="td-secondary" data-preset="rusefi">rusEFI (uaEFI)</button>
+      <button type="button" class="td-secondary" data-preset="maxxecu">MaxxECU</button>
+    </div>
+  </section>
+
+  <section class="td-sec">
+    <h2>Pages</h2>
+    <p class="td-hint">In display order. One click on the dash button goes to the next page.</p>
+    <div id="td-pages" class="td-list"></div>
+    <button type="button" id="td-addpage" class="td-add">+ Add a page</button>
+  </section>
+
+  <section class="td-sec">
+    <h2>Alarms</h2>
+    <p class="td-hint">The LED bar blinks at the bottom of the dash when a value goes outside these limits. Leave empty for no alarm.</p>
+    <div id="td-alarms" class="td-grid"></div>
+  </section>
+
+  <section class="td-sec">
+    <h2>LED bar</h2>
+    <p class="td-hint">Shift light: the LEDs light up one by one as the signal rises from "Start" to "Full", then everything blinks at the shift point.</p>
+    <div id="td-led" class="td-grid"></div>
+    <button type="button" id="td-ledtest" class="td-add">Test the bar</button>
+  </section>
+
+  <section class="td-sec">
+    <h2>Settings</h2>
+    <div id="td-general" class="td-grid"></div>
+  </section>
+
+  <section class="td-sec">
+    <h2>CAN signals</h2>
+    <p class="td-hint">value = raw × factor + offset. Bits are numbered as in a DBC file.</p>
+    <div id="td-signals" class="td-list"></div>
+    <button type="button" id="td-addsig" class="td-add">+ Add a signal</button>
+  </section>
+
+  <section class="td-sec">
+    <button type="button" id="td-reset" class="td-link">Restore factory settings</button>
+  </section>
+
+  <div class="td-bar">
+    <button type="button" id="td-save" class="td-primary" disabled>Save</button>
+    <button type="button" id="td-off" class="td-secondary">Save and turn WiFi off</button>
+  </div>
+
+  <div id="td-done" class="td-done" hidden>
+    <div><b>WiFi off.</b><p>The dash runs with the new settings. You can close this page.</p></div>
+  </div>
+</div>
