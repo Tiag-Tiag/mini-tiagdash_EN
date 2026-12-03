@@ -1,24 +1,23 @@
 -- =====================================================================
---  Mini TiagDash -> rusEFI (uaEFI) : launch control arme depuis le dash
+--  Mini TiagDash -> rusEFI (uaEFI): launch control armed from the dash
 --
---  A coller dans TunerStudio : Advanced -> Lua Script, puis "Burn".
---  Reglages rusEFI (Launch Control) :
+--  Paste it in TunerStudio: Advanced -> Lua Script, then "Burn".
+--  rusEFI settings (Launch Control):
 --    Launch Control          : Enabled
 --    Activation Mode         : Lua
---    Launch RPM, Speed Threshold, TPS... : comme d'habitude, c'est le
---    calculateur qui decide, le dash ne fait qu'armer.
+--    Launch RPM, Speed Threshold, TPS... : as usual, the ECU decides,
+--    the dash only arms it.
 --
---  Le dash envoie la trame 0x6A0 toutes les 100 ms :
---    octet 0 = 1 arme / 0 desarme, octet 1 = compteur.
---  Securite : plus de trame pendant 0,5 s (dash eteint, cable debranche)
---  -> launch desarme.
+--  The dash sends frame 0x6A0 every 100 ms:
+--    byte 0 = 1 armed / 0 disarmed, byte 1 = counter.
+--  Safety: no frame for 0.5 s (dash off, cable unplugged) -> launch disarmed.
 --
---  Fonctions verifiees dans le firmware uaEFI release 2026-08-12
+--  Functions checked in the uaEFI firmware release 2026-08-12
 --  (canRxAdd, onCanRx, setTickRate, onTick, Timer, setLaunchTrigger).
---  Verification : la jauge "luaLaunchState" passe a 1 quand le dash est arme.
+--  Check: the gauge "luaLaunchState" goes to 1 when the dash is armed.
 -- =====================================================================
 
-DASH_LAUNCH_ID = 0x6A0     -- meme valeur que LAUNCH_CAN_ID dans le dash
+DASH_LAUNCH_ID = 0x6A0     -- same value as LAUNCH_CAN_ID in the dash
 TIMEOUT_S      = 0.5
 
 armed = false
@@ -39,5 +38,5 @@ function onTick()
   if lost:getElapsedSeconds() > TIMEOUT_S then
     armed = false
   end
-  setLaunchTrigger(armed and 1 or 0)   -- le firmware attend un nombre (1 / 0)
+  setLaunchTrigger(armed and 1 or 0)   -- the firmware expects a number (1 / 0)
 end
